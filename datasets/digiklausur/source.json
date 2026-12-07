@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "dataset_id": "digiklausur",
+  "source_revision": "1bfa98fa7edbb0e86fd66e067c64927e4d89e0c7",
+  "format": "digiklausur",
+  "source_kind": "external",
+  "title": "DigiKlausur",
+  "licence": "MPL-2.0 (repository)",
+  "files": {
+    "asag_dataset.csv": {
+      "url": "https://raw.githubusercontent.com/DigiKlausur/ASAG-Dataset/1bfa98fa7edbb0e86fd66e067c64927e4d89e0c7/asag_dataset.csv",
+      "sha256": "8ca6ff6f565997379fc2b6a591cf07809a968f0f2916250387db8feb2da1cc4d"
+    },
+    "grades.csv": {
+      "url": "https://raw.githubusercontent.com/DigiKlausur/ASAG-Dataset/1bfa98fa7edbb0e86fd66e067c64927e4d89e0c7/grades.csv",
+      "sha256": "76879c3390f827905b4d37f08366478ca5a1c1a6ec2604dc88795d8ab7024edc"
+    }
+  }
+}

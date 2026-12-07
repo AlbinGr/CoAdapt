@@ -1,0 +1,11 @@
+/.venv/
+/dist/
+__pycache__/
+*.py[cod]
+/.env
+
+# Generated dataset files if COADAPT_HOME points at the repository root.
+/raw/
+/drafts/
+/restricted/
+/datasets/*/*/

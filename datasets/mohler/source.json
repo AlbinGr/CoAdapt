@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "mohler",
+  "source_revision": "dac06732b42d01a5169f543f6d272f1476cced3e",
+  "format": "mohler",
+  "source_kind": "external",
+  "title": "Mohler open-ended",
+  "licence": "CC-BY-4.0 (mirror)",
+  "files": {
+    "raw-oe-00001.parquet": {
+      "url": "https://huggingface.co/datasets/nkazi/MohlerASAG/resolve/dac06732b42d01a5169f543f6d272f1476cced3e/data/raw-oe-00001.parquet",
+      "sha256": "6b120a31aac6eb69e5922b954f8dfc27846177394b8d8e6a7590b5741b19cc7c"
+    }
+  }
+}

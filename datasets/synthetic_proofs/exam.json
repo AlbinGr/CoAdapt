@@ -1,0 +1,51 @@
+{
+  "task_id": "proofs",
+  "title": "Synthetic proof exam",
+  "instructions": "Grade each proof separately. Use the official rules and report a total score, not separate criterion scores.",
+  "official_rules": [
+    {
+      "rule_id": "proofs.no_double_deduction",
+      "target_key": "deduction_policy",
+      "text": "Do not deduct for the same mathematical error more than once. Accept equivalent notation."
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "q1",
+      "prompt": "Prove that the sum of any two even integers is even.",
+      "max_score": 4,
+      "reference_answer": "Write the two integers as 2m and 2n. Their sum is 2(m+n), and m+n is an integer, so the sum is even.",
+      "official_rules": [
+        {
+          "rule_id": "q1.proof_points",
+          "target_key": "proof_points",
+          "text": "Award 1 point for expressing both inputs as twice an integer, 2 points for rewriting the sum as twice an integer, and 1 point for the parity conclusion."
+        }
+      ]
+    },
+    {
+      "question_id": "q2",
+      "prompt": "Prove that the square of any odd integer is odd.",
+      "max_score": 4,
+      "reference_answer": "Let n = 2k + 1 for an integer k. Then n^2 = 2(2k^2 + 2k) + 1, which is odd because 2k^2 + 2k is an integer.",
+      "official_rules": [
+        {
+          "rule_id": "q2.proof_points",
+          "target_key": "proof_points",
+          "text": "Award 1 point each for correctly expressing what it means to be odd, giving a valid derivation, and justifying the conclusion. Add 0.5 if the proof derives the key parity step instead of just citing it. Accept any valid method for these base points.",
+          "parameters": {
+            "base_max_points": 3.5
+          }
+        },
+        {
+          "rule_id": "q2.reasoning_bonus",
+          "target_key": "reasoning_bonus",
+          "text": "Add the bonus only for a justified use of the explicit expansion shown in the reference answer.",
+          "parameters": {
+            "bonus_points": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "dataset_id": "asag2024",
+  "source_revision": "9a7a179de4e227f5e78625bc9ded2d8761f1ff09",
+  "format": "asag2024",
+  "source_kind": "external",
+  "title": "ASAG2024",
+  "licence": null,
+  "files": {
+    "train.parquet": {
+      "url": "https://huggingface.co/datasets/Meyerger/ASAG2024/resolve/9a7a179de4e227f5e78625bc9ded2d8761f1ff09/train.parquet",
+      "sha256": "6a869c49c9c763b1856bde8ada95bd625b732eb52183cd647111ab2d4a7c5d31"
+    },
+    "validation.parquet": {
+      "url": "https://huggingface.co/datasets/Meyerger/ASAG2024/resolve/9a7a179de4e227f5e78625bc9ded2d8761f1ff09/validation.parquet",
+      "sha256": "8412999d9af5a797d9fcb5fe9114f4e30b9e068976833e27472b113000446811"
+    },
+    "test.parquet": {
+      "url": "https://huggingface.co/datasets/Meyerger/ASAG2024/resolve/9a7a179de4e227f5e78625bc9ded2d8761f1ff09/test.parquet",
+      "sha256": "d36bb4775e8ddf8c57cca77157a1f288f9b43ccf2003bfc6478c1ca0836432dd"
+    }
+  }
+}

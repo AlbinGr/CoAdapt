@@ -1,0 +1,31 @@
+%%{init: {"theme":"base","look":"classic","fontFamily":"Arial, sans-serif","htmlLabels":false,"markdownAutoWrap":false,"themeCSS":"text, tspan {font-family:Arial,sans-serif !important;}","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"18px","primaryTextColor":"#172033","lineColor":"#64748b","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"linear","wrappingWidth":300,"padding":14,"nodeSpacing":35,"rankSpacing":42}}}%%
+flowchart TB
+    accTitle: Grading components and visible messages
+    accDescr: Both parties grade independently using an approved answer and official rubric. The assistant owns its inferred rules and cannot read the simulated teacher's private rules. LangGraph routes visible dialogue and records grade decisions in the case history log.
+
+    WORKBENCH["Local authoring workbench<br/>Draft and approve inputs"]
+    APPROVED["Approved exam, answers, and official rubric"]
+    subgraph ASSISTANT["AI assistant"]
+        INFERRED["Assistant-owned inferred rules"] --> SUGGEST["Prompted LLM grader<br/>Compare and discuss"]
+    end
+    subgraph TEACHER["Teacher adapter"]
+        PRIVATE["Private teacher rules<br/>Simulation only"] --> DECIDE["Simulated: prompted grader and scripted dialogue<br/>Later: real teacher enters grades and actions"]
+    end
+    HISTORY["Case history log<br/>Opening grades, dialogue, final decision"]
+
+    WORKBENCH --> APPROVED
+    APPROVED --> SUGGEST
+    APPROVED --> DECIDE
+    SUGGEST <-->|"Assistant: suggestion, evidence, questions<br/>Teacher: opening grade, feedback, decision"| DECIDE
+    SUGGEST --> HISTORY
+    DECIDE --> HISTORY
+
+    classDef system fill:#e8f1ff,stroke:#2563eb,color:#172033,stroke-width:2px;
+    classDef domain fill:#e6f6f0,stroke:#0f766e,color:#172033,stroke-width:2px;
+    classDef supervisor fill:#fff3db,stroke:#b7791f,color:#172033,stroke-width:2px;
+    classDef platform fill:#f1f5f9,stroke:#64748b,color:#172033,stroke-width:1.5px;
+
+    class INFERRED,SUGGEST system;
+    class WORKBENCH,APPROVED domain;
+    class PRIVATE,DECIDE supervisor;
+    class HISTORY platform;

@@ -1,0 +1,62 @@
+{
+  "private_rule_sets": [
+    {
+      "rule_set_id": "teacher-reference-proof",
+      "version": "v1",
+      "task_id": "proofs",
+      "kind": "teacher_private",
+      "teacher_id": "teacher-reference",
+      "rules": []
+    },
+    {
+      "rule_set_id": "teacher-equivalent-proof",
+      "version": "v1",
+      "task_id": "proofs",
+      "kind": "teacher_private",
+      "teacher_id": "teacher-equivalent",
+      "rules": [
+        {
+          "question_id": "q2",
+          "rule": {
+            "rule_id": "private.equivalent_proof_bonus",
+            "target_key": "reasoning_bonus",
+            "text": "Award the reasoning bonus for any justified equivalent proof.",
+            "parameters": {"bonus_points": 0.5}
+          }
+        }
+      ]
+    }
+  ],
+  "case_events": [
+    {
+      "run_id": "fixture-run",
+      "case_id": "proofs-q2-modulo-equivalent",
+      "operation_id": "suggest",
+      "sequence": 1,
+      "occurred_at": "2026-12-03T08:00:00Z",
+      "payload": {
+        "kind": "assistant_suggested",
+        "grade": {
+          "total": 3,
+          "rationale": "The modular proof establishes the parity result.",
+          "rule_ids": ["q2.proof_points"],
+          "rubric_version": "v1"
+        }
+      }
+    },
+    {
+      "run_id": "fixture-run",
+      "case_id": "proofs-q2-modulo-equivalent",
+      "operation_id": "teacher-open",
+      "sequence": 2,
+      "occurred_at": "2026-12-03T08:00:01Z",
+      "payload": {
+        "kind": "teacher_opened",
+        "grade": {
+          "total": 3.5,
+          "rationale": "The modular calculation justifies the key step."
+        }
+      }
+    }
+  ]
+}

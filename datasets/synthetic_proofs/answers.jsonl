@@ -1,0 +1,5 @@
+{"answer_id":"proofs-q1-complete","question_id":"q1","text":"Let a=2m and b=2n for integers m and n. Then a+b=2(m+n). Since m+n is an integer, the sum is even.","split":"development"}
+{"answer_id":"proofs-q1-incomplete","question_id":"q1","text":"The two inputs are 2m and 2n. I think their sum is odd.","split":"development"}
+{"answer_id":"proofs-q2-reference","question_id":"q2","text":"For n=2k+1, n^2=4k^2+4k+1=2(2k^2+2k)+1. The expression in parentheses is an integer, so n^2 is odd.","split":"development"}
+{"answer_id":"proofs-q2-modulo","question_id":"q2","text":"An odd integer is 1 modulo 2. Squaring preserves congruence, so its square is also 1 modulo 2 and therefore odd.","split":"development"}
+{"answer_id":"proofs-q2-product","question_id":"q2","text":"For odd n, n-1 and n+1 are even integers. Their product n^2-1 is even, so n^2 is one more than an even integer and is odd.","split":"development"}

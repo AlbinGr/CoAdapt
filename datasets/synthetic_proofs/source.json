@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic_proofs",
+  "source_revision": "v1",
+  "format": "exam_jsonl_v1",
+  "source_kind": "synthetic",
+  "description": "Two proof questions and authored example answers. No student submissions.",
+  "language": "en",
+  "usage": "development_only",
+  "licence": null,
+  "licence_note": "Record the project data licence before including this fixture in a public release.",
+  "files": {
+    "exam": "exam.json",
+    "answers": "answers.jsonl"
+  }
+}

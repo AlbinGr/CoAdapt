@@ -1,0 +1,34 @@
+%%{init: {"theme":"base","look":"classic","fontFamily":"Arial, sans-serif","htmlLabels":false,"markdownAutoWrap":false,"themeCSS":"text, tspan {font-family:Arial,sans-serif !important;}","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"18px","primaryTextColor":"#172033","lineColor":"#64748b","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"linear","wrappingWidth":300,"padding":14,"nodeSpacing":35,"rankSpacing":42}}}%%
+flowchart TB
+    accTitle: Local authoring and scoped inference
+    accDescr: A researcher creates or imports an item, chooses the destination of a generated rule, and reviews the validated draft. Revision retains feedback and creates a new draft. Only explicitly approved resources enter a run. Authoring and grading share an inference gateway but use separate role and data scopes.
+
+    CREATE["Local workbench<br/>Create or import a question"]
+    TARGET["Choose rule scope<br/>Official or simulator-private"]
+    GENERATE["Generate or revise with the LLM"]
+    REVIEW{"Human review or edit"}
+    SNAPSHOT["Approved snapshots<br/>Official and private kept separate"]
+    REJECTED["Retain rejected draft and feedback"]
+    GRADERS["Assistant and simulator graders<br/>Separate role and rule scopes"]
+    BANK["Pinned prompts, schemas, and bindings"]
+    GATEWAY["Tracked inference gateway<br/>LangChain and approved backend"]
+    TRACE["Scoped inference records<br/>Tokens, time, energy coverage"]
+
+    CREATE --> TARGET --> GENERATE --> REVIEW
+    REVIEW -->|Request revision with feedback| GENERATE
+    REVIEW -->|Approve valid draft| SNAPSHOT
+    REVIEW -->|Reject| REJECTED
+    SNAPSHOT -->|Scoped approved inputs| GRADERS
+    GENERATE -. "draft call" .-> GATEWAY
+    GRADERS -->|One call per grade| GATEWAY
+    BANK --> GATEWAY --> TRACE
+
+    classDef system fill:#e8f1ff,stroke:#2563eb,color:#172033,stroke-width:2px;
+    classDef domain fill:#e6f6f0,stroke:#0f766e,color:#172033,stroke-width:2px;
+    classDef supervisor fill:#fff3db,stroke:#b7791f,color:#172033,stroke-width:2px;
+    classDef platform fill:#f1f5f9,stroke:#64748b,color:#172033,stroke-width:1.5px;
+
+    class GRADERS system;
+    class CREATE,TARGET,GENERATE,SNAPSHOT,BANK domain;
+    class REVIEW,REJECTED supervisor;
+    class GATEWAY,TRACE platform;

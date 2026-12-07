@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "jorgpt_en",
+  "source_revision": "v3",
+  "format": "jorgpt",
+  "source_kind": "external",
+  "title": "JorGPT English",
+  "licence": "CC-BY-4.0",
+  "files": {
+    "dataset_en.csv": {
+      "url": "https://zenodo.org/api/records/18981627/files/dataset_en.csv/content",
+      "sha256": "1d5deb07247a415181f1999e66763c29a2a4df9130d0ad6e9bc813f64343653c"
+    }
+  }
+}

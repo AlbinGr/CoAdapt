@@ -1,0 +1,17 @@
+[project]
+name = "coadapt"
+version = "0.0.2"
+description = "Grading contracts and dataset intake for the Human–AI Co-Adaptation project"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyarrow>=26.0.1",
+    "pydantic>=2.12,<3",
+    "tqdm>=4.70.1",
+]
+
+[build-system]
+requires = ["uv_build==0.11.7"]
+build-backend = "uv_build"
+
+[project.scripts]
+coadapt = "coadapt.cli:main"
