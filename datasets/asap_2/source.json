@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "dataset_id": "asap_2",
+  "source_revision": "060ab225ca0984c0bf43ff222bf6bb2bc6195b6f",
+  "source_kind": "archive",
+  "format": "asap_2",
+  "title": "ASAP 2.0 persuasive essays",
+  "licence": "CC-BY-4.0",
+  "files": {
+    "ASAP_2_Final_github_train.zip": {
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/ASAP_2_Final_github_train.zip",
+      "sha256": "aec01e98eb16cc3bc3828010ca053a09daecc2821dd2105f8a7333089271beb4"
+    },
+    "ASAP_2_Final_github_test.zip": {
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/ASAP_2_Final_github_test.zip",
+      "sha256": "1a88bebe7a0777eca6f8243eae6457e72a9270cfca1da0cd35131e03043ec285"
+    },
+    "ASAP_2_source_texts.zip": {
+      "role": "asset",
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/ASAP_2_source_texts.zip",
+      "sha256": "8655d7df4f78871cba6b8afc83a6a9df796be89f86d93c54f10dd61dd1d65d71"
+    },
+    "asap_scoring_rubric.docx": {
+      "role": "asset",
+      "url": "https://raw.githubusercontent.com/scrosseye/ASAP_2.0/060ab225ca0984c0bf43ff222bf6bb2bc6195b6f/asap_scoring_rubric.docx",
+      "sha256": "578edb71fd66c5f51e99b8d8bc24b038fcf819d91ad896d118b3736711c46403"
+    }
+  }
+}

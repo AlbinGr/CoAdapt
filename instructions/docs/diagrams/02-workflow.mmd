@@ -1,7 +1,7 @@
 %%{init: {"theme":"base","look":"classic","fontFamily":"Arial, sans-serif","htmlLabels":false,"markdownAutoWrap":false,"themeCSS":"text, tspan {font-family:Arial,sans-serif !important;}","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"18px","primaryTextColor":"#172033","lineColor":"#64748b","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"linear","wrappingWidth":300,"padding":14,"nodeSpacing":35,"rankSpacing":42}}}%%
 flowchart TB
     accTitle: LangGraph grading and separate rule review
-    accDescr: Pin case inputs and collect opening scores before revealing them. The teacher may ask or clarify within a limit, or authorize a grade. Invalid scores and timeouts leave a case unresolved. A separate approval activates an inferred rule version only for later cases.
+    accDescr: Pin case inputs and collect opening scores before revealing them. The teacher may ask or clarify within a limit, or authorize a grade. Invalid scores and timeouts leave a case unresolved. A candidate rule is replayed on confirmed cases before separate review and activation.
 
     OPEN["Pin case and rule versions"]
     OPENINGS["Record independent opening grades<br/>One structured call per model grader"]
@@ -12,7 +12,8 @@ flowchart TB
     FOLLOWUP["Answer or revise suggestion<br/>while turn budget remains"]
     FINAL["Record teacher-authorized grade"]
     UNRESOLVED["Unresolved: no final grade"]
-    CANDIDATE["Check rule patch and preview impact"]
+    CANDIDATE["Validate candidate rule"]
+    REPLAY["Replay on active confirmed cases<br/>Show affected grades for review"]
     APPROVAL{"Separate rule approval"}
     ACTIVATE["Activate for later cases only"]
     KEEP["Keep current rules"]
@@ -26,8 +27,8 @@ flowchart TB
     ACTION -->|Timeout or turn cap| UNRESOLVED
     ACTION -->|Confirm, accept, or override| FINAL
     FINAL -->|If evidence supports a patch| CANDIDATE
-    CANDIDATE -->|Checks pass| APPROVAL
-    CANDIDATE -->|Conflict or invalid patch| KEEP
+    CANDIDATE -->|Valid patch| REPLAY --> APPROVAL
+    CANDIDATE -->|Invalid patch| KEEP
     APPROVAL -->|Approve| ACTIVATE
     APPROVAL -->|Reject or defer| KEEP
 
@@ -36,7 +37,7 @@ flowchart TB
     classDef supervisor fill:#fff3db,stroke:#b7791f,color:#172033,stroke-width:2px;
     classDef platform fill:#f1f5f9,stroke:#64748b,color:#172033,stroke-width:1.5px;
 
-    class OPENINGS,MATCH,FOLLOWUP,CANDIDATE,ACTIVATE system;
+    class OPENINGS,MATCH,FOLLOWUP,CANDIDATE,REPLAY,ACTIVATE system;
     class OPEN domain;
     class CONFIRM,DISCUSS,ACTION,FINAL,APPROVAL supervisor;
     class UNRESOLVED,KEEP platform;

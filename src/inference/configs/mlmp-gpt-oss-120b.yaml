@@ -1,0 +1,9 @@
+backend: mlmp
+base_url: https://inference.mlmp.ti.bfh.ch/api/v1
+model: gpt-oss:120b
+api_key_env: BFH_LLM_API_KEY
+env_file: ../.env
+temperature: 0.0
+max_tokens: 2048
+timeout_seconds: 120
+response_format: prompt

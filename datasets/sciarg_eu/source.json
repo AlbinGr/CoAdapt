@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset_id": "sciarg_eu",
+  "source_revision": "26cc687d930be6e1f70fdec5d7f7b696466209ff",
+  "format": "sciarg_eu",
+  "source_kind": "external",
+  "title": "HiTZ SciArgEU (CRITICS Science Assessments)",
+  "licence": "CC-BY-4.0",
+  "files": {
+    "sciarg_eu_all.jsonl": {
+      "url": "https://huggingface.co/datasets/HiTZ/critics_science_assessments/resolve/26cc687d930be6e1f70fdec5d7f7b696466209ff/data/eu/sciarg_eu_all.jsonl",
+      "sha256": "8068935d6ee6d93b941ce2303b25d3b2e2847fff9896a1f8909751d67363c4e9"
+    },
+    "c2_elastic_bands.png": {
+      "role": "asset",
+      "url": "https://huggingface.co/datasets/HiTZ/critics_science_assessments/resolve/26cc687d930be6e1f70fdec5d7f7b696466209ff/figures/sound/c2_elastic_bands.png",
+      "sha256": "72749473699ad426c18622d8ef472bb87d78d4ae6a551917e43d1b66fd23b418"
+    },
+    "c2_ruler.png": {
+      "role": "asset",
+      "url": "https://huggingface.co/datasets/HiTZ/critics_science_assessments/resolve/26cc687d930be6e1f70fdec5d7f7b696466209ff/figures/sound/c2_ruler.png",
+      "sha256": "6854336788d91ee8e2efb7bb67d1a848fc9fcac24224d5496193e777e79ab884"
+    }
+  }
+}

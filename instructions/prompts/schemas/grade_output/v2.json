@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Structured scoring recommendation returned by the grader.",
+  "properties": {
+    "total": {
+      "description": "Proposed total points. The upper bound is exercise.max_score.",
+      "minimum": 0,
+      "title": "Total",
+      "type": "number"
+    },
+    "rationale": {
+      "description": "Brief explanation grounded in the submitted answer.",
+      "pattern": "\\S",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "rule_ids": {
+      "description": "Supplied official or inferred rule IDs used in the grade.",
+      "items": {
+        "pattern": "^\\S+$",
+        "type": "string"
+      },
+      "title": "Rule Ids",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "example_ids": {
+      "description": "Supplied retrieved example IDs used in the grade.",
+      "items": {
+        "pattern": "^\\S+$",
+        "type": "string"
+      },
+      "title": "Example Ids",
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "total",
+    "rationale",
+    "rule_ids",
+    "example_ids"
+  ],
+  "title": "Grade proposal v2",
+  "type": "object"
+}

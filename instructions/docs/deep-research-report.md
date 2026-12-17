@@ -1,6 +1,6 @@
 # Literature Review: Case-Validated Instruction Learning from a Fallible, Changing Expert
 
-**Implementation mapping.** This review informs the research controls and claims, not the order of the first build. [MY_STRUCTURE.md](MY_STRUCTURE.md) specifies a synthetic exam with two simple prompted graders and scripted teacher dialogue. [PLAN.md](PLAN.md#12-implementation-sequence-and-completion-gates) adds an early local workbench for reviewing input drafts, then stages the ideal-feature condition, exact-reference simulator, and full replay as scientific extensions. The literature findings below are unchanged.
+This review informs the research design, baselines, and threats to validity. The current [build order](../PLAN.md#build-order) starts with the prompt library and stages simulation, the adaptive loop, and evaluation after that milestone. See the [evaluation plan](evaluation.md) for how the research measures apply to those stages.
 
 ## Executive synthesis
 

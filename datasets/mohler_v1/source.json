@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "mohler_v1",
+  "source_revision": "v1.0",
+  "source_kind": "archive",
+  "format": "mohler_v1",
+  "title": "Mohler author release 1.0",
+  "licence": null,
+  "files": {
+    "ShortAnswerGrading_v1.0.tar.gz": {
+      "url": "https://web.eecs.umich.edu/~mihalcea/downloads/ShortAnswerGrading_v1.0.tar.gz",
+      "sha256": "92e918d9b3705c3a5a621963d277601f5db5190edb7a79628870f0092bfa6ef5"
+    }
+  }
+}

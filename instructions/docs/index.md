@@ -1,17 +1,15 @@
-# Architecture documentation
+# CoAdapt documentation
 
-Start with [MY_STRUCTURE.md](../MY_STRUCTURE.md) for the grading baseline and the [planning index](../README.md) for design, build order, and current progress.
+Start with the [implementation plan](../PLAN.md) for the active milestone and build order. [Project overview](../README.md)
 
-| Document | Purpose |
+| Document | Use |
 | --- | --- |
-| [Component architecture](../STRUCTURE.md) | Diagrams for assistant-teacher exchange, case routing, local authoring, and post-run evaluation |
-| [Repository plan](../PLAN.md) | Shallow module layout, concrete build/test gates, run records, and research extensions |
-| [Dataset layout](../PLAN.md#data-and-dataset-layout) | What belongs in the repo, approved snapshots, and restricted local data |
-| [Synthetic dataset example](../../datasets/synthetic_proofs/source.json) | Development-only source manifest, exam, and five authored responses |
-| [LangGraph and LangChain workflows](workflows.md) | Structured grading calls, separate grade/rule review, workbench boundaries, and pause/resume |
-| [Shared LLM inference provider](../LLM_INFERENCE.md) | MLMP and local inference, credentials, and the text, chat, LangChain, and LangGraph interfaces |
-| [Post-run evaluation](evaluation.md) | Archive-only metrics, reference boundaries, comparisons, and optional later protocols |
-| [Architecture decision](decisions/0001-framework-and-evaluation.md) | Accepted responsibilities and how they apply to the first slice |
-| [Literature review](deep-research-report.md) | Research evidence, threats to validity, and later scientific controls |
-
-The editable Mermaid sources and rendered SVGs are in [diagrams](diagrams/01-modules.mmd). See the [versioned usage guides](../../docs/README.md) for current renderer instructions and supported commands.
+| [Architecture and grading workflow](workflows.md) | Components, information boundaries, teacher decisions, and rule replay |
+| [Architecture diagrams](diagrams/README.md) | Detailed views of grading, authoring, and evaluation, with Mermaid sources |
+| [Prompt library](prompt-library.md) and [preview notebook](../prompts/preview.ipynb) | Prompt sources, scoped rules and examples, input and output schemas, and rendered messages |
+| [Teacher-bias catalog](teacher-biases.md) | Global and exercise-specific candidates, matched controls, and scenario records |
+| [Exam data schema v1](data-schema-v1.md) and [dataset summary](../../datasets/SUMMARY.md) | Implemented data contracts, Python access, local inspection, and available sources |
+| [Inference design](inference.md) | Planned first grading call, backend selection, and run records |
+| [Evaluation plan](evaluation.md) | Baselines, research measures, and reproducibility |
+| [Development guide](development.md) | Python setup, verification, and documentation conventions |
+| [Framework decision](decisions/0001-framework-and-evaluation.md) and [literature review](deep-research-report.md) | Technical rationale and research context |

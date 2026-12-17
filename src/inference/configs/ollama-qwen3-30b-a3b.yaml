@@ -1,0 +1,9 @@
+backend: ollama
+base_url: http://127.0.0.1:11434
+model: "qwen3:30b-a3b-instruct-2507-q4_K_M"
+temperature: 0.0
+max_tokens: 512
+timeout_seconds: 120
+response_format: json
+num_gpu: null
+num_ctx: 4096

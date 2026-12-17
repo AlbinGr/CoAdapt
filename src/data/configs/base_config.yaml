@@ -1,0 +1,15 @@
+# Paths are relative to this YAML file.
+source: ../../../datasets/processed/jorgpt_en/v3/dataset.json
+source_format: processed_draft
+dataset: {dataset_id: jorgpt_en, version: v3}
+# Restricted reference records, including teacher grades; not grading prompt input.
+reference_grades: ../../../datasets/processed/jorgpt_en/v3/restricted/references.json
+prompt_catalog: ../../../datasets/prompts/catalog.v1.json
+system_prompt: {prompt_id: grade_global, version: v2}
+task_prompt: {prompt_id: grade_exercise, version: v2}
+rubric: ../../../datasets/prompts/rubrics/reference_solution.v1.json
+require_reference_solution: true
+output_schema: v2
+supplements: null
+inferred_rule_ids: []
+example_ids: []

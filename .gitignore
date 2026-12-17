@@ -2,10 +2,14 @@
 /dist/
 __pycache__/
 *.py[cod]
-/.env
+.env
+.env.*
 
 # Generated dataset files if COADAPT_HOME points at the repository root.
 /raw/
 /drafts/
 /restricted/
 /datasets/*/*/
+/datasets/archives/
+/datasets/raw/
+/datasets/processed/

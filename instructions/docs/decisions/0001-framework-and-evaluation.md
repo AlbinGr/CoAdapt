@@ -1,24 +1,15 @@
 # LangGraph orchestration, LangChain integration, and independent evaluation
 
-Status: accepted framework and evaluation ownership decision (2026-11-17). The planned first slice below reflects [MY_STRUCTURE.md](../../MY_STRUCTURE.md) and the later authoring workbench proposal.
+Accepted on 2026-11-17 for framework and evaluation ownership. The [current build order](../../PLAN.md#build-order) begins with prompt design and fixture review. The framework integrations apply when the corresponding runtime components are introduced.
 
 ## Decision
 
-- LangGraph owns stateful workflow composition, conditional routing, supervisor interruption/resumption, and checkpoint integration.
-- LangChain provides task/model integration through the configured inference gateway. The baseline uses one structured prompted call for each grader; tool use and model judges are later options.
-- Project-owned services enforce the case lifecycle and separate teacher approval of final grades and inferred-rule changes. The baseline checks conflicts and previews affected cases; the later case-validated method adds full replay before activation.
-- `coadapt.evaluation` accepts immutable authorized records and runs without the live grader or simulator. It owns metrics and reporting.
-- `coadapt.datasets` owns dataset normalization and approved snapshots. `coadapt.experiments` owns run setup and scheduling; it calls the evaluator rather than reimplementing metrics.
-- The simulator uses a prompted grader with private rules and scripted dialogue. A real teacher can later supply an independent opening grade and dialogue actions through the same interaction port. Private simulator truth is excluded from learner prompts, state, tools, checkpoints, banks, caches, and callbacks.
-- A thin local authoring client generates and reviews structured input drafts through headless services. Only approved versions enter a run. Runtime inferred rules belong to the assistant and are not edited through input authoring.
-- Every execution path keeps uv, mandatory telemetry, pinned input versions, complete archives, and maintained documentation.
+- LangChain provides model integration through the inference gateway. The static baseline uses one structured prompted call per answer.
+- LangGraph owns stateful routing, teacher interruption and resumption, and checkpoints once interactive cases need them.
+- Domain services own case decisions, rule versions, and replay. The teacher authorizes final grades and rule decisions separately.
+- Dataset intake prepares normalized data and reviewed inputs. The experiment harness configures and schedules runs. A separate post-run evaluator owns metrics and reports from immutable, authorized records.
+- A simulated teacher can use private rules and scripted dialogue through the same interaction contract a teacher could use later. Private truth remains within the simulator and authorized evaluation.
 
 ## Consequences
 
-Graph factories, node bindings, state schemas, framework/provider versions, and checkpoint compatibility become part of reproducibility. Node re-entry and cross-store recovery require explicit idempotency; checkpointing alone does not guarantee exactly-once inference or domain writes.
-
-Metric calculations remain independently testable. The first evaluator is a read-only consumer of run records, joined to authorized references after the run. It does not call either grader, alter grades, or return truth to the assistant. Later active protocols may use their own workflow and inference scope.
-
-The architecture uses one distribution and one Python package, with component modules and explicit visibility boundaries. The [repository layout](../../PLAN.md#3-proposed-repository-structure) keeps experiment scheduling, data intake, live grading, and post-run analysis independently testable. Hosted tracing is optional; local run records remain authoritative.
-
-Baseline and details: [MY_STRUCTURE.md](../../MY_STRUCTURE.md), [workflow design](../workflows.md), [evaluation design](../evaluation.md), [component graphs](../../STRUCTURE.md), [implementation plan](../../PLAN.md).
+Grading, domain services, and metrics can be tested without an orchestration framework. Pin the inputs, prompt versions, and model settings for each run. Once orchestration is in use, record its state and framework versions and make repeated domain writes safe on resume. Use local run records as the source for reports. See the [workflow design](../workflows.md) and [evaluation design](../evaluation.md).

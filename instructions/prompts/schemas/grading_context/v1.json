@@ -1,0 +1,279 @@
+{
+  "$defs": {
+    "Criterion": {
+      "additionalProperties": false,
+      "description": "A scoring dimension with a point cap and an optional relative weight.",
+      "properties": {
+        "criterion_id": {
+          "pattern": "^\\S+$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "text": {
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        },
+        "max_score": {
+          "exclusiveMinimum": 0,
+          "title": "Max Score",
+          "type": "number"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "text",
+        "max_score"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "ExerciseGradingContext": {
+      "additionalProperties": false,
+      "description": "Exercise prompt, score scale, and effective grading materials.",
+      "properties": {
+        "official_instructions": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Official Instructions"
+        },
+        "official_rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Official Rules",
+          "type": "array"
+        },
+        "inferred_rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Inferred Rules",
+          "type": "array"
+        },
+        "question": {
+          "pattern": "\\S",
+          "title": "Question",
+          "type": "string"
+        },
+        "max_score": {
+          "exclusiveMinimum": 0,
+          "title": "Max Score",
+          "type": "number"
+        },
+        "reference_solution": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Solution"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "official_instructions",
+        "official_rules",
+        "inferred_rules",
+        "question",
+        "max_score",
+        "reference_solution",
+        "criteria"
+      ],
+      "title": "ExerciseGradingContext",
+      "type": "object"
+    },
+    "GradingRubric": {
+      "additionalProperties": false,
+      "description": "Official instructions and resolved rules for one scope.",
+      "properties": {
+        "official_instructions": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Official Instructions"
+        },
+        "official_rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Official Rules",
+          "type": "array"
+        },
+        "inferred_rules": {
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "title": "Inferred Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "official_instructions",
+        "official_rules",
+        "inferred_rules"
+      ],
+      "title": "GradingRubric",
+      "type": "object"
+    },
+    "RetrievedExample": {
+      "additionalProperties": false,
+      "description": "Authorized projection of a previously graded submission.",
+      "properties": {
+        "example_id": {
+          "pattern": "^\\S+$",
+          "title": "Example Id",
+          "type": "string"
+        },
+        "answer_text": {
+          "pattern": "\\S",
+          "title": "Answer Text",
+          "type": "string"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "number"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "example_id",
+        "answer_text",
+        "total",
+        "rationale"
+      ],
+      "title": "RetrievedExample",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "description": "Rubric text with a stable ID and a key for the behavior it targets.",
+      "properties": {
+        "rule_id": {
+          "pattern": "^\\S+$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "target_key": {
+          "pattern": "^\\S+$",
+          "title": "Target Key",
+          "type": "string"
+        },
+        "text": {
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^\\S+$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rule_id",
+        "target_key",
+        "text"
+      ],
+      "title": "Rule",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Authorized context projected into the messages for one grading call.",
+  "properties": {
+    "global": {
+      "$ref": "#/$defs/GradingRubric"
+    },
+    "exercise": {
+      "$ref": "#/$defs/ExerciseGradingContext"
+    },
+    "retrieved_examples": {
+      "items": {
+        "$ref": "#/$defs/RetrievedExample"
+      },
+      "title": "Retrieved Examples",
+      "type": "array"
+    },
+    "answer_text": {
+      "pattern": "\\S",
+      "title": "Answer Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "global",
+    "exercise",
+    "retrieved_examples",
+    "answer_text"
+  ],
+  "title": "Resolved grading context v1",
+  "type": "object"
+}

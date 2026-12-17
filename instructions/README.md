@@ -1,15 +1,22 @@
-# Planning and implementation instructions
+# CoAdapt
 
-Start with the [repository-wide instructions](instruction.md). Pick the next eligible item in the [implementation tracker](TODO.md), then open its versioned [component prompt](prompts/README.md).
+CoAdapt studies whether a grading assistant can learn a teacher's standard as readable instructions and use earlier decisions to help identify grading mistakes, hidden criteria, and changes of standard. The teacher authorizes the final grade. [Project description](project_description.pdf)
 
-| Resource | Use |
+**Current work is prompt-library review.** Preview how the official instructions, scoped inferred rules, exercise, and graded examples become a model request, then compare the expected grade with the output schema. [Prompt library](docs/prompt-library.md) · [Prompt preview notebook](prompts/preview.ipynb) · [Teacher-bias catalog](docs/teacher-biases.md)
+
+| Read | For |
 | --- | --- |
-| [PLAN.md](PLAN.md) | Canonical repository layout, module ownership, implementation order, and acceptance gates |
-| [TODO.md](TODO.md) | Live progress, unresolved decisions, and follow-up work |
-| [Component prompts](prompts/README.md) | Implementation briefs for individual modules and integration steps |
-| [MY_STRUCTURE.md](MY_STRUCTURE.md) and [STRUCTURE.md](STRUCTURE.md) | Research baseline, data boundaries, and component diagrams |
-| [LLM_INFERENCE.md](LLM_INFERENCE.md) | Detailed provider, credential, and client design |
-| [Architecture and research index](docs/index.md) | Workflow and evaluation designs, decisions, diagrams, and literature |
-| [User documentation](../docs/README.md) | Versioned setup and usage for the capabilities available in the repository |
+| [Plan](PLAN.md) | Current stage, build order, and acceptance checks |
+| [Architecture](docs/workflows.md) | Component responsibilities, grading workflow, and information boundaries |
+| [Documentation index](docs/index.md) | Data, inference, evaluation, development, and research references |
 
-For a change to repository structure, update the [canonical tree](PLAN.md#3-proposed-repository-structure) and the affected prompts and docs. Track progress in `TODO.md`. The build order and gate definitions live in [PLAN.md](PLAN.md#12-implementation-sequence-and-completion-gates).
+## Folder layout
+
+```text
+instructions/
+  README.md                  Starting point
+  PLAN.md                    Build order and acceptance checks
+  project_description.pdf    Research proposal
+  docs/                      Architecture, data, evaluation, and reference guides
+  prompts/                   Generated schemas and preview notebook
+```

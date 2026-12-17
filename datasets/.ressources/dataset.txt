@@ -1,0 +1,28 @@
+https://zenodo.org/records/18981627?utm_source=chatgpt.com
+
+https://huggingface.co/datasets/Meyerger/ASAG2024?utm_source=chatgpt.com
+
+https://huggingface.co/datasets/IsmaelMousa/engsaf?utm_source=chatgpt.com
+
+https://huggingface.co/datasets/nkazi/MohlerASAG?utm_source=chatgpt.com
+
+https://github.com/DigiKlausur/ASAG-Dataset?utm_source=chatgpt.com
+
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11429088/?utm_source=chatgpt.com#Sec2 (upon request if necessary)
+
+# New dataset candidates
+# Import decisions and evidence: dataset-audit.md
+
+- [ ] https://github.com/dishankaggarwal/EngSAF?utm_source=chatgpt.com -> Requires author authorization
+
+- [x] https://huggingface.co/datasets/HiTZ/critics_science_assessments?utm_source=chatgpt.com -> Downloaded and processed as sciarg_eu in Basque; English translation is future work
+
+- [x] https://github.com/scrosseye/ASAP_2.0?utm_source=chatgpt.com -> Opt-in download and draft: asap_2
+
+- [x] https://www.kaggle.com/datasets/julesking/tla-lab-persuade-dataset -> Replaced with official PERSUADE 2.0: opt-in download and draft persuade_2
+
+- [ ] https://apcentral.collegeboard.org/courses/past-exam-questions?utm_source=chatgpt.com -> Requires manual curation and reuse review
+
+- [x] https://web.eecs.umich.edu/~mihalcea/downloads/ShortAnswerGrading_v1.0.tar.gz -> Opt-in download and draft: mohler_v1; overlaps Mohler v2
+
+- [x] https://web.eecs.umich.edu/~mihalcea/downloads/ShortAnswerGrading_v2.0.zip -> Opt-in download and draft: mohler_v2; overlaps Mohler open-ended

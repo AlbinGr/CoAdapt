@@ -1,0 +1,10 @@
+source: ../../../datasets/synthetic_proofs/source.json
+dataset: {dataset_id: synthetic_proofs, version: v1}
+answer_id: proofs-q1-complete
+prompt_catalog: ../../../datasets/prompts/catalog.v1.json
+system_prompt: {prompt_id: grade_global, version: v2}
+task_prompt: {prompt_id: grade_exercise, version: v2}
+output_schema: v2
+supplements: ../../../datasets/prompts/synthetic_proofs/v1.json
+inferred_rule_ids: [demo.global.shown_work, demo.q1.integer_closure]
+example_ids: [demo-q1-partial]
